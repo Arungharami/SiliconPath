@@ -563,6 +563,44 @@ ${purposeSection()}<section class="concrete-hero lab-entry"><div><span class="ey
 <section class="panel"><span class="eyebrow">Data & project information</span><h2>Keep your work portable.</h2><p>Reading lists, notes and planner entries are saved only in your current browser. No login or cloud synchronization is provided. Export and restore functions let you keep a portable copy. Project inquiry entries are not saved after leaving the page; downloads stay with you, and email drafts are sent only through your email application.</p><p>Do not enter confidential student, employee, proprietary process or institutional records into this public planning platform. Any engagement handling sensitive information needs an agreed host-approved workspace and access controls.</p></section>
 <section class="panel"><span class="eyebrow">Project identity</span><h2>Independent and open to discussion.</h2><p>Independent educational project · Prepared for faculty discussion,<br>No institutional affiliation, endorsement, accreditation or certification is implied.</p><p>SiliconPath is an educational and project-support initiative. Volunteer capacity, responsibilities, external costs and any separately requested consulting terms are agreed for each engagement.</p><div class="actions"><a class="btn" href="#support">Prepare a project inquiry ↗</a><a class="btn secondary" href="mailto:arun_gharami@live.com?subject=SiliconPath%20project%20discussion">Contact Arun ↗</a></div></section></div>`;
 }
+function donations() {
+  return `<div class="wrap donation-layout">
+<section class="donation-intro">
+  <h1>Support SiliconPath</h1>
+  <p>SiliconPath is an independent, volunteer-led educational project. Optional contributions help Arun maintain semiconductor training resources, equipment guides, and planning tools for teaching labs and early manufacturing studies.</p>
+  <a class="text-link" href="#support">Explore volunteer project work</a>
+</section>
+<section class="donation-payment" aria-labelledby="donation-payment-title">
+  <h2 id="donation-payment-title">Give with Zelle®</h2>
+  <p>Open Zelle® in your banking app and enter the mobile number below. Confirm the recipient is Arun Kumar Gharami before sending.</p>
+  <label for="donation-number">Recipient mobile number</label>
+  <div class="donation-number">
+    <input id="donation-number" type="tel" value="+13239983507" readonly>
+    <button class="btn" id="copy-donation-number" type="button" hidden>Copy number</button>
+  </div>
+  <p id="donation-status" role="status"></p>
+  <p class="donation-note">Contributions go directly to Arun Kumar Gharami for SiliconPath.</p>
+</section>
+</div>`;
+}
+
+function bindDonations() {
+  const button = $("#copy-donation-number");
+  if (!button || !navigator.clipboard?.writeText) return;
+  button.hidden = false;
+  button.addEventListener("click", async () => {
+    const number = $("#donation-number");
+    const status = $("#donation-status");
+    try {
+      await navigator.clipboard.writeText(number.value);
+      status.textContent = "Number copied.";
+    } catch {
+      number.focus();
+      number.select();
+      status.textContent = "Number selected. Copy it from the field.";
+    }
+  });
+}
 function support() {
   return `<div class="wrap">${head("Voluntary project support / Semiconductor readiness", "Move from an idea to a reviewed pilot.", "SiliconPath helps education and early industry initiatives organize facility requirements, workforce preparation, project evidence and digital tools. Start with one useful, clearly scoped contribution.")}
 <section class="concrete-hero"><div><span class="eyebrow">SEMICONDUCTOR READINESS & VOLUNTEER PROJECT SUPPORT</span><h2>Plan facilities. Prepare people. Connect knowledge.</h2><p class="lead">Practical support for training labs, electronics assembly and testing initiatives, and early semiconductor facility studies.</p><div class="actions"><button class="btn" id="support-inquiry" type="button">Prepare a project inquiry ↗</button><a class="btn secondary" href="#operations/micro">Explore a lab pilot</a></div><p class="subtle">Project lead: <a href="https://www.arungharami.info/" target="_blank" rel="noopener noreferrer">Arun Kumar Gharami ↗</a> · Volunteer Project Coordinator — Semiconductor Readiness & Digital Systems</p></div></section>
@@ -859,6 +897,7 @@ function render(scroll = true) {
     workspace,
     about,
     support,
+    donate: donations,
     initiative: () => window.SiliconInitiative.page(route[1]),
     packaging: () => window.PackagingPilot.page(route[1]),
     operations: () => window.LabOperations.page(route[1]),
@@ -874,7 +913,7 @@ function render(scroll = true) {
   };
   $("#main").innerHTML =
     route[0] === "path" ? pathView(route[1]) : (pages[route[0]] || notFound)();
-  document.title = `${route[0] === "home" ? "From knowledge to capability" : route[0] === "path" ? paths.find((p) => p.id === route[1])?.title || "Learning path" : { initiative: "Course concept & future labs", packaging: "Packaging & PCB learning pilot", support: "Project support", operations: "Lab operational study", start: "Start here", equipment: "Equipment & costs", faculty: "Faculty toolkit", labs: "3D lab studio", circuit: "Digital circuit lab", practice: "Logic → CMOS practice", rtl: "RTL → Synthesis practice", projects: "Engineering projects", code: "Engineering code library", learn: "Learning paths", library: "Study library", planner: "Training-center planner", workspace: "My study desk", about: "Editorial policy" }[route[0]] || "Page not found"} | SiliconPath`;
+  document.title = `${route[0] === "home" ? "From knowledge to capability" : route[0] === "path" ? paths.find((p) => p.id === route[1])?.title || "Learning path" : { initiative: "Course concept & future labs", packaging: "Packaging & PCB learning pilot", support: "Project support", donate: "Donations", operations: "Lab operational study", start: "Start here", equipment: "Equipment & costs", faculty: "Faculty toolkit", labs: "3D lab studio", circuit: "Digital circuit lab", practice: "Logic → CMOS practice", rtl: "RTL → Synthesis practice", projects: "Engineering projects", code: "Engineering code library", learn: "Learning paths", library: "Study library", planner: "Training-center planner", workspace: "My study desk", about: "Editorial policy" }[route[0]] || "Page not found"} | SiliconPath`;
   document.querySelectorAll("header nav a").forEach((a) => {
     a.removeAttribute("aria-current");
     if (
@@ -887,6 +926,7 @@ function render(scroll = true) {
   bind();
   bindCosts();
   bindSupport();
+  if (route[0] === "donate") bindDonations();
   if (window.SiliconInitiative) window.SiliconInitiative.bind();
   if (window.PackagingPilot) window.PackagingPilot.bind();
   if (window.SiliconGuides) window.SiliconGuides.bind();

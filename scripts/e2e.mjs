@@ -36,6 +36,7 @@ export const routes = [
   "faculty",
   "planner",
   "support",
+  "donate",
   "about",
   "workspace",
   "practice",
