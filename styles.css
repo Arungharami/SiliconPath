@@ -2858,6 +2858,15 @@ a.card:hover {
   border: 1px solid var(--line);
   box-shadow: 0 16px 36px #173c3810;
 }
+.donation-qr {
+  display: block;
+  width: 240px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
 .donation-payment label {
   display: block;
   margin-bottom: 0.5rem;

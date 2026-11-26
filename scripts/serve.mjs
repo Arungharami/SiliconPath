@@ -14,6 +14,7 @@ const types = {
   ".js": "text/javascript",
   ".json": "application/json",
   ".svg": "image/svg+xml",
+  ".png": "image/png",
 };
 const allowed = new Set(shipped);
 // Apply the production response headers (CSP etc.) from vercel.json so
@@ -35,9 +36,13 @@ createServer(async (req, res) => {
       return res.end("Not found");
     }
     const body = await readFile(new URL(name, root));
+    const extension = extname(name);
+    const contentType = types[extension] || "text/plain";
     res.writeHead(200, {
       ...securityHeaders,
-      "Content-Type": `${types[extname(name)] || "text/plain"}; charset=utf-8`,
+      "Content-Type": extension === ".png"
+        ? contentType
+        : `${contentType}; charset=utf-8`,
       "Cache-Control": "no-store",
     });
     res.end(body);

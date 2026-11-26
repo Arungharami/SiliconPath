@@ -572,8 +572,9 @@ function donations() {
 </section>
 <section class="donation-payment" aria-labelledby="donation-payment-title">
   <h2 id="donation-payment-title">Give with Zelle®</h2>
-  <p>Open Zelle® in your banking app and enter the mobile number below. Confirm the recipient is Arun Kumar Gharami before sending.</p>
-  <label for="donation-number">Recipient mobile number</label>
+  <p>Scan this code with Zelle® in your banking app and confirm the recipient is Arun Gharami before sending.</p>
+  <img class="donation-qr" src="zelle-donation-qr.png" width="608" height="608" alt="Zelle QR code for Arun Gharami. The mobile number below can also be entered manually.">
+  <label for="donation-number">Or enter the recipient’s mobile number</label>
   <div class="donation-number">
     <input id="donation-number" type="tel" value="+13239983507" readonly>
     <button class="btn" id="copy-donation-number" type="button" hidden>Copy number</button>

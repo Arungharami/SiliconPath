@@ -21,5 +21,6 @@ export const shipped = [
   "styles.css",
   "resources.json",
   "favicon.svg",
+  "zelle-donation-qr.png",
   ...scripts,
 ];
